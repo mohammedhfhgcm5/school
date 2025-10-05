@@ -1,0 +1,64 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // or mysql, sqlite, etc.
+  url      = env("DATABASE_URL")
+}
+
+model Division {
+  id                       Int                       @id @default(autoincrement())
+  name                     String
+  students                 Student[]                 // 1 --- M
+  divisionSubjectTeachers  DivisionSubjectTeacher[]  // 1 --- M
+}
+
+model Student {
+  id               Int               @id @default(autoincrement())
+  name             String
+  divisionId       Int
+  division         Division          @relation(fields: [divisionId], references: [id])
+  studentSubjects  StudentSubject[]  // 1 --- M
+}
+
+model Teacher {
+  id                      Int                       @id @default(autoincrement())
+  name                    String
+  divisionSubjectTeachers DivisionSubjectTeacher[]  // 1 --- M
+}
+
+model Subject {
+  id                     Int                      @id @default(autoincrement())
+  name                   String
+  studentSubjects        StudentSubject[]         // 1 --- M
+  divisionSubjectTeachers DivisionSubjectTeacher[] // 1 --- M
+}
+
+model DivisionSubjectTeacher {
+  id               Int              @id @default(autoincrement())
+  divisionId       Int
+  subjectId        Int
+  teacherId        Int
+  division         Division         @relation(fields: [divisionId], references: [id])
+  subject          Subject          @relation(fields: [subjectId], references: [id])
+  teacher          Teacher          @relation(fields: [teacherId], references: [id])
+  schoolTimetables SchoolTimetable[] // 1 --- M
+}
+
+model SchoolTimetable {
+  id                      Int                      @id @default(autoincrement())
+  day                     String
+  period                  String
+  divisionSubjectTeacherId Int
+  divisionSubjectTeacher   DivisionSubjectTeacher   @relation(fields: [divisionSubjectTeacherId], references: [id])
+}
+
+model StudentSubject {
+  id          Int       @id @default(autoincrement())
+  studentId   Int
+  subjectId   Int
+  student     Student   @relation(fields: [studentId], references: [id])
+  subject     Subject   @relation(fields: [subjectId], references: [id])
+}
