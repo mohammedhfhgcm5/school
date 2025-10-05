@@ -5,10 +5,9 @@ export class CreateSchoolTimetableDto {
   day: string; // e.g., "Monday"
 
   @IsString()
-  startTime: string; // e.g., "08:00"
+  period: string; // e.g., "08:00"
 
-  @IsString()
-  endTime: string; // e.g., "09:00"
+
 
   @IsInt()
   divisionSubjectTeacherId: number; // FK to Division_Subject_Teacher
