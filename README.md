@@ -395,9 +395,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 Full-stack Developer | NestJS & React Expert
 
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
-- Email: your.email@example.com
+- GitHub: [@mohammed alm alawad](https://github.com/mohammedhfhgcm5)
+- LinkedIn: [mohammed alm alawad](https://www.linkedin.com/in/mohammed-alawad-abb656194?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app)
+- Email: hfhgcm5@gmail.com
 
 ---
 
